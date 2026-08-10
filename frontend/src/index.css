@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FreePortalWF design system
+   Playful Neo-Brutalism (thick black borders, hard offset shadows,
+   tactile press states) + Maximalist Editorial (oversized display
+   type, dense colorful layout, magazine-style headers) + Surreal
+   Digital Art (glow, gradient blobs, grain texture).
+
+   Chart data hues (--series-*, --status-*) are UNCHANGED from the
+   validated dataviz palette (colorblind-safe, checked with
+   scripts/validate_palette.js) — the redesign lives in chrome,
+   type, borders and shadows around the data, never in the data
+   hues themselves.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* --- Editorial paper surfaces --- */
+  --surface-1: #fffdf6; /* card surface */
+  --surface-2: #fff2d6; /* page plane — warm paper, not white */
+  --text-primary: #14110f;
+  --text-secondary: #4a4038;
+  --text-muted: #8a7d6e;
+
+  /* --- Neo-brutalist structure --- */
+  --ink: #0a0a0a; /* pure-black border/shadow ink */
+  --border: var(--ink);
+  --border-soft: rgba(10, 10, 10, 0.12);
+  --shadow-offset: 4px;
+  --gridline: #e8dcc2;
+  --baseline: #cbb98f;
+
+  /* --- Surreal accent palette (UI chrome — buttons, badges, blobs;
+     never chart data hues) --- */
+  --accent-pink: #ff3ea5;
+  --accent-blue: #2f6bff;
+  --accent-green: #16d67a;
+  --accent-violet: #7c3aed;
+  --accent-orange: #ff6b35;
+  --accent-yellow: #ffd23f;
+
+  /* --- Chart data hues (validated — do not change without re-running
+     scripts/validate_palette.js) --- */
+  --series-download: #2a78d6;
+  --series-upload: #eb6834;
+  --series-aqua: #1baf7a;
+  --series-violet: #4a3aa7;
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-1: #1c1626;
+    --surface-2: #100b18;
+    --text-primary: #fdf8ff;
+    --text-secondary: #cabfd6;
+    --text-muted: #93899f;
+
+    --ink: #fdf8ff;
+    --border: var(--ink);
+    --border-soft: rgba(253, 248, 255, 0.14);
+    --gridline: #332a44;
+    --baseline: #4a3d5c;
+
+    --accent-pink: #ff6bc0;
+    --accent-blue: #6d94ff;
+    --accent-green: #3fe89a;
+    --accent-violet: #a78bfa;
+    --accent-orange: #ff8b5e;
+    --accent-yellow: #ffe066;
+
+    --series-download: #3987e5;
+    --series-upload: #d95926;
+    --series-aqua: #199e70;
+    --series-violet: #9085e9;
+
+    --status-good: #0ca30c;
+    --status-warning: #fab219;
+    --status-serious: #ec835a;
+    --status-critical: #e66767;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #1c1626;
+  --surface-2: #100b18;
+  --text-primary: #fdf8ff;
+  --text-secondary: #cabfd6;
+  --text-muted: #93899f;
+
+  --ink: #fdf8ff;
+  --border: var(--ink);
+  --border-soft: rgba(253, 248, 255, 0.14);
+  --gridline: #332a44;
+  --baseline: #4a3d5c;
+
+  --accent-pink: #ff6bc0;
+  --accent-blue: #6d94ff;
+  --accent-green: #3fe89a;
+  --accent-violet: #a78bfa;
+  --accent-orange: #ff8b5e;
+  --accent-yellow: #ffe066;
+
+  --series-download: #3987e5;
+  --series-upload: #d95926;
+  --series-aqua: #199e70;
+  --series-violet: #9085e9;
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #e66767;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+}
+
+/* Subtle surreal grain overlay across the whole app */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-data {
+  font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+/* --- Neo-brutalist primitives --- */
+
+.brutal-border {
+  border: 3px solid var(--border);
+}
+
+.brutal-shadow {
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--border);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--border);
+}
+
+.brutal-press {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-press:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--border);
+}
+
+.brutal-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--border);
+}
+
+/* --- Surreal blob decoration (place inside a `position: relative`
+   container with overflow hidden) --- */
+.blob-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob-bg::before,
+.blob-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+
+.blob-bg::before {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  right: -100px;
+  background: radial-gradient(circle at 30% 30%, var(--accent-pink), var(--accent-violet));
+}
+
+.blob-bg::after {
+  width: 320px;
+  height: 320px;
+  bottom: -140px;
+  left: -80px;
+  background: radial-gradient(circle at 70% 70%, var(--accent-yellow), var(--accent-green));
+}
+
+/* --- Editorial display type --- */
+.display-heading {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marker-highlight {
+  background: linear-gradient(120deg, transparent 0%, transparent 6%, currentColor 6%, currentColor 94%, transparent 94%);
+  background-size: 100% 0.4em;
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+}

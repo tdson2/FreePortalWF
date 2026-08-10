@@ -1,0 +1,20 @@
+[Unit]
+Description=FreePortalWF backend API (WiFi sharing portal + dashboard)
+After=network.target NetworkManager.service
+
+[Service]
+Type=simple
+# Runs as the desktop/admin user (not root): nmcli talks to NetworkManager
+# over D-Bus and is authorized via polkit for members of the admin group,
+# no privilege escalation needed. Only iptables (bandwidth accounting +
+# device blocking) needs root, via the scoped `sudo -n iptables` NOPASSWD
+# rule install.sh writes to /etc/sudoers.d/ for this same user.
+User=__TARGET_USER__
+WorkingDirectory=/opt/freeportalwf/backend
+EnvironmentFile=-/opt/freeportalwf/backend/.env
+ExecStart=/opt/freeportalwf/backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
